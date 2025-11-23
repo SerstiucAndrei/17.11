@@ -1,0 +1,238 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    struct Data { int Ziua,Luna,Anul; };
+    struct Persoana { string NumePrenume; Data DataNasterii; };
+    Persoana ListaPersoane[50];
+
+    int n;
+    cout<<"n=";
+    cin>>n;
+    cin.ignore();
+
+    for(int i=0;i<n;i++) {
+        cout<<"Persoana"<<i+1<<":\n";
+        cout<<"Nume:";
+        getline(cin,ListaPersoane[i].NumePrenume);
+        cout<<"Zi:";
+        cin>>ListaPersoane[i].DataNasterii.Ziua;
+        cout<<"Luna:";
+        cin>>ListaPersoane[i].DataNasterii.Luna;
+        cout<<"An:";
+        cin>>ListaPersoane[i].DataNasterii.Anul;
+        cin.ignore();
+    }
+
+    //a)
+    int z;
+    cout<<"Zi cautata:";
+    cin>>z;
+    cout<<"Persoanele nascute in ziua "<<z<<" \n";
+    bool gasit=false;
+    for(int i=0;i<n;i++) {
+        if(ListaPersoane[i].DataNasterii.Ziua==z) {
+            cout<<ListaPersoane[i].NumePrenume<<" "<<ListaPersoane[i].DataNasterii.Ziua<<"."<<ListaPersoane[i].DataNasterii.Luna<<"."<<ListaPersoane[i].DataNasterii.Anul<<"\n";
+            gasit=true;
+        }
+    }
+    if(!gasit) cout<<"Nu exista persoane.\n";
+
+    //b)
+    int l;
+    cout<<"Luna cautata:";
+    cin>>l;
+    cout<<"Persoanele nascute in luna "<<l<<" \n";
+    gasit=false;
+    for(int i=0;i<n;i++) {
+        if(ListaPersoane[i].DataNasterii.Luna==l) {
+            cout<<ListaPersoane[i].NumePrenume<<" "<<ListaPersoane[i].DataNasterii.Ziua<<"."<<ListaPersoane[i].DataNasterii.Luna<<"."<<ListaPersoane[i].DataNasterii.Anul<<"\n";
+            gasit=true;
+        }
+    }
+    if(!gasit) cout<<"Nu exista persoane.\n";
+
+    //c)
+    int a;
+    cout<<"Anul cautat:";
+    cin>>a;
+    cout<<"Persoanele nascute in anul "<<a<<" \n";
+    gasit=false;
+    for(int i=0;i<n;i++) {
+        if(ListaPersoane[i].DataNasterii.Anul==a) {
+            cout<<ListaPersoane[i].NumePrenume<<" "<<ListaPersoane[i].DataNasterii.Ziua<<"."<<ListaPersoane[i].DataNasterii.Luna<<"."<<ListaPersoane[i].DataNasterii.Anul<<"\n";
+            gasit=true;
+        }
+    }
+    if(!gasit) cout<<"Nu exista persoane.\n";
+
+    //d)
+    cout<<"Ziua cautata:";
+    cin>>z;
+    cout<<"Luna cautata:";
+    cin>>l;
+    cout<<"Anul cautat:";
+    cin>>a;
+    cout<<"Persoanele nascute in "<<z<<"."<<l<<"."<<a<<" \n";
+    gasit=false;
+    for(int i=0;i<n;i++) {
+        if(ListaPersoane[i].DataNasterii.Ziua==z&&ListaPersoane[i].DataNasterii.Luna==l&&ListaPersoane[i].DataNasterii.Anul==a) {
+            cout<<ListaPersoane[i].NumePrenume<<" "<<ListaPersoane[i].DataNasterii.Ziua<<"."<<ListaPersoane[i].DataNasterii.Luna<<"."<<ListaPersoane[i].DataNasterii.Anul<<"\n";
+            gasit=true;
+        }
+    }
+    if(!gasit) cout<<"Nu exista persoane.\n";
+
+    //e) 
+    int idxMax=0;
+    for(int i=1;i<n;i++) {
+        if(ListaPersoane[i].DataNasterii.Anul<ListaPersoane[idxMax].DataNasterii.Anul||
+           (ListaPersoane[i].DataNasterii.Anul==ListaPersoane[idxMax].DataNasterii.Anul&&ListaPersoane[i].DataNasterii.Luna<ListaPersoane[idxMax].DataNasterii.Luna)||
+           (ListaPersoane[i].DataNasterii.Anul==ListaPersoane[idxMax].DataNasterii.Anul&&ListaPersoane[i].DataNasterii.Luna==ListaPersoane[idxMax].DataNasterii.Luna&&ListaPersoane[i].DataNasterii.Ziua<ListaPersoane[idxMax].DataNasterii.Ziua)) idxMax=i;
+    }
+    cout<<"Cea mai in varsta persoana: "<<ListaPersoane[idxMax].NumePrenume<<"\n";
+
+    //f) 
+    int idxMin=0;
+    for(int i=1;i<n;i++) {
+        if(ListaPersoane[i].DataNasterii.Anul>ListaPersoane[idxMin].DataNasterii.Anul||
+           (ListaPersoane[i].DataNasterii.Anul==ListaPersoane[idxMin].DataNasterii.Anul&&ListaPersoane[i].DataNasterii.Luna>ListaPersoane[idxMin].DataNasterii.Luna)||
+           (ListaPersoane[i].DataNasterii.Anul==ListaPersoane[idxMin].DataNasterii.Anul&&ListaPersoane[i].DataNasterii.Luna==ListaPersoane[idxMin].DataNasterii.Luna&&ListaPersoane[i].DataNasterii.Ziua>ListaPersoane[idxMin].DataNasterii.Ziua)) idxMin=i;
+    }
+    cout<<"Cea mai tanara persoana: "<<ListaPersoane[idxMin].NumePrenume<<"\n";
+
+    //g) 
+    int aziZ,aziL,aziA;
+    cout<<"Introdu ziua de azi:";
+    cin>>aziZ;
+    cout<<"Introdu luna curenta:";
+    cin>>aziL;
+    cout<<"Introdu anul curent:";
+    cin>>aziA;
+
+    cout<<"Varstele persoanelor:\n";
+    for(int i=0;i<n;i++) {
+        int an=aziA-ListaPersoane[i].DataNasterii.Anul;
+        int luna=aziL-ListaPersoane[i].DataNasterii.Luna;
+        int zi=aziZ-ListaPersoane[i].DataNasterii.Ziua;
+
+        if(zi<0) { zi+=30; luna--; }
+        if(luna<0) { luna+=12; an--; }
+
+        cout<<ListaPersoane[i].NumePrenume<<": "<<an<<" ani "<<luna<<" luni "<<zi<<" zile\n";
+    }
+
+    //h) 
+    int v;
+    cout<<"v=";
+    cin>>v;
+    cout<<"Persoane cu varsta mai mare de "<<v<<":\n";
+    for(int i=0;i<n;i++) {
+        int an=aziA-ListaPersoane[i].DataNasterii.Anul;
+        if(an>v) cout<<ListaPersoane[i].NumePrenume<<"\n";
+    }
+
+    //i) 
+    for(int i=0;i<n;i++) {
+        for(int j=i+1;j<n;j++) {
+            if(ListaPersoane[j].NumePrenume<ListaPersoane[i].NumePrenume) {
+                Persoana aux=ListaPersoane[i];
+                ListaPersoane[i]=ListaPersoane[j];
+                ListaPersoane[j]=aux;
+            }
+        }
+    }
+    cout<<"Lista ordonata alfabetic:\n";
+    for(int i=0;i<n;i++) cout<<ListaPersoane[i].NumePrenume<<"\n";
+
+    //j) 
+    for(int i=0;i<n;i++) {
+        for(int j=i+1;j<n;j++) {
+            Data a=ListaPersoane[i].DataNasterii;
+            Data b=ListaPersoane[j].DataNasterii;
+            if(b.Anul<a.Anul||(b.Anul==a.Anul&&b.Luna<a.Luna)||(b.Anul==a.Anul&&b.Luna==a.Luna&&b.Ziua<a.Ziua)) {
+                Persoana aux=ListaPersoane[i];
+                ListaPersoane[i]=ListaPersoane[j];
+                ListaPersoane[j]=aux;
+            }
+        }
+    }
+    cout<<"Lista ordonata dupa data nasterii:\n";
+    for(int i=0;i<n;i++) cout<<ListaPersoane[i].NumePrenume<<" "<<ListaPersoane[i].DataNasterii.Ziua<<"."<<ListaPersoane[i].DataNasterii.Luna<<"."<<ListaPersoane[i].DataNasterii.Anul<<"\n";
+
+    //k) 
+    cout<<"An pentru cautare persoane de aceeasi varsta:";
+    cin>>a;
+    cout<<"Persoane nascute in "<<a<<":\n";
+    gasit=false;
+    for(int i=0;i<n;i++) {
+        if(ListaPersoane[i].DataNasterii.Anul==a) {
+            cout<<ListaPersoane[i].NumePrenume<<"\n";
+            gasit=true;
+        }
+    }
+    if(!gasit) cout<<"Nu exista persoane.\n";
+
+    return 0;
+}
+Ex7 p119
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, b;
+    cout << "Introdu numarul zecimal: ";
+    cin >> n;
+    cout << "Introdu baza (b < 10): ";
+    cin >> b;
+
+    int rezultat[50];
+    int k = 0, numar = n;
+
+    while (numar > 0) {
+        rezultat[k++] = numar % b;
+        numar /= b;
+    }
+
+    cout << "Reprezentarea in baza " << b << " este: ";
+    for (int i = k - 1; i >= 0; i--) {
+        cout << rezultat[i];
+    }
+}
+Ex 8
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int n, b;
+    cout << "Introdu numarul zecimal: ";
+    cin >> n;
+    cout << "Introdu baza (10 < b ≤ 36): ";
+    cin >> b;
+
+    if (b <= 10 || b > 36) {
+        cout << "Baza invalida!";
+        return 0;
+    }
+
+    string rezultat = "";
+    int numar = n;
+
+    while (numar > 0) {
+        int rest = numar % b;
+
+        if (rest < 10)
+            rezultat += (char)('0' + rest);  
+        else
+            rezultat += (char)('A' + (rest - 10));
+
+        numar /= b;
+    }
+
+
+    for (int i = rezultat.size() - 1; i >= 0; i--) {
+        cout << rezultat[i];
+    }
+}
